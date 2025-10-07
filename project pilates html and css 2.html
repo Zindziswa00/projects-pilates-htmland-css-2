@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilates & My Hobby</title>
+  <style>
+    /* Light theme colors */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #ccffcc; /* light green background */
+      color: #111111;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Dark theme colors */
+    body.dark {
+      background-color: #000000;
+      color: #f5f5f5;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1f6feb;
+    }
+
+    p {
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background-color: #1f6feb;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1554b0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 1.5rem;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .learn-more {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .learn-more a {
+      color: #1f6feb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .learn-more a:hover {
+      text-decoration: underline;
+    }
+
+    .credit {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="actions">
+    <button id="toggleTheme" type="button" aria-pressed="false">Dark theme</button>
+  </div>
+
+  <h1>Pilates</h1>
+  <h2>My Favourite Hobby</h2>
+
+  <div class="image-grid">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/941/original/ahmet-kurt-0xn-8kRWOhE-unsplash.jpg?1758320062" alt="Pilates practice">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/939/original/ahmet-kurt-FpbZ8fWL8Yk-unsplash.jpg?1758320008" alt="Pilates mat and setup">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/938/original/ahmet-kurt-7UoAoaVVyRE-unsplash.jpg?1758319981" alt="Pilates studio">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/937/original/ahmet-kurt-0fiVrPJg5kU-unsplash.jpg?1758319946" alt="Pilates movement">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/936/original/ahmet-kurt-eA158eRB13E-unsplash.jpg?1758319877" alt="Pilates pose">
+    <img src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/173/940/original/the-nix-company-F2w2YAZFdLI-unsplash.jpg?1758320039" alt="Creative workspace">
+  </div>
+
+  <p>
+    Pilates is a low-impact exercise method that focuses on building core strength, improving flexibility, and enhancing body awareness. 
+    It combines controlled movements with mindful breathing to promote better posture, balance, and overall wellness. 
+    Suitable for all fitness levels, Pilates can be practiced on a mat or with specialized equipment.
+  </p>
+
+  <div class="learn-more">
+    💡 <strong>Learn More About Pilates:</strong> 
+    <a href="https://en.wikipedia.org/wiki/Pilates" target="_blank">Click here to read on Wikipedia</a>
+  </div>
+
+  <div class="credit">
+    Coded by Zindziswa Mndaweni
+  </div>
+
+  <script>
+    const btn = document.getElementById('toggleTheme');
+    const body = document.body;
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (prefersDark) {
+      body.classList.add('dark');
+      btn.textContent = 'Light theme';
+      btn.setAttribute('aria-pressed', 'true');
+    }
+
+    btn.addEventListener('click', () => {
+      const isDark = body.classList.toggle('dark');
+      btn.textContent = isDark ? 'Light theme' : 'Dark theme';
+      btn.setAttribute('aria-pressed', String(isDark));
+    });
+  </script>
+
+</body>
+</html>
+
